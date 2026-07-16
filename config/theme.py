@@ -1,0 +1,27 @@
+# ========= MAGALETAS ERP THEME =========
+
+PRIMARY = "#8A004F"
+SECONDARY = "#D81B60"
+ACCENT = "#D4AF37"
+
+BACKGROUND = "#F3F4F6"
+
+SIDEBAR = "#FFFFFF"
+
+CARD = "#FFFFFF"
+
+TEXT = "#222222"
+
+TEXT_LIGHT = "#666666"
+
+BUTTON = PRIMARY
+
+BUTTON_HOVER = "#6F003F"
+
+TITLE_FONT = ("Segoe UI", 26, "bold")
+
+SUBTITLE_FONT = ("Segoe UI", 18, "bold")
+
+TEXT_FONT = ("Segoe UI", 13)
+
+MENU_FONT = ("Segoe UI", 15)

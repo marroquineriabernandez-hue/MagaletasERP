@@ -1,10 +1,5 @@
-"""
-=========================================================
-CORE DEL SISTEMA
-=========================================================
-"""
-
 import customtkinter as ctk
+from views.dashboard import Dashboard
 
 
 class MagaletasERP:
@@ -22,5 +17,8 @@ class MagaletasERP:
 
         self.root.minsize(1200, 700)
 
+        Dashboard(self.root)
+
     def run(self):
+
         self.root.mainloop()
