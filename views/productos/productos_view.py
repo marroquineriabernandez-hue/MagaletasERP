@@ -2,6 +2,7 @@ import customtkinter as ctk
 
 from controllers.producto_controller import ProductoController
 from views.productos.producto_form import ProductoForm
+from views.components.table import Table
 
 
 class ProductosView(ctk.CTkFrame):
@@ -146,12 +147,12 @@ class ProductosView(ctk.CTkFrame):
         # Si no hay productos
         if not productos:
 
-             self.lista.insert(
+            self.lista.insert(
                 "end",
                 "No hay productos registrados."
-        )
+            )
 
-             return   
+            return
 
         # Encabezado
         encabezado = (
@@ -164,14 +165,14 @@ class ProductosView(ctk.CTkFrame):
         self.lista.insert("end", encabezado)
         self.lista.insert("end", "-" * 90 + "\n")
 
-         # Productos
-         for producto in productos:
+        # Productos
+        for producto in productos:
 
-             linea = (
-                 f"{producto['id']:<6}"
-                 f"{producto['referencia']:<15}"
-                 f"{producto['nombre']:<35}"
-                 f"{producto['categoria']}\n"
-             )
+            linea = (
+                f"{producto['id']:<6}"
+                f"{producto['referencia']:<15}"
+                f"{producto['nombre']:<35}"
+                f"{producto['categoria']}\n"
+            )
 
-             self.lista.insert("end", linea)
+            self.lista.insert("end", linea)
