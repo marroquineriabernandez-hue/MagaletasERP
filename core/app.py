@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from views.dashboard import Dashboard
+from views.main_dashboard import Dashboard
 
 
 class MagaletasERP:

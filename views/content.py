@@ -1,6 +1,6 @@
 import customtkinter as ctk
 
-from views.components.stat_card import StatCard
+from views.dashboard.dashboard_view import DashboardView
 
 
 class Content(ctk.CTkFrame):
@@ -12,47 +12,16 @@ class Content(ctk.CTkFrame):
             fg_color="#F5F5F5"
         )
 
+        self.current_view = None
+
         self.pack(fill="both", expand=True)
 
-        titulo = ctk.CTkLabel(
-            self,
-            text="Centro de Operaciones",
-            font=("Segoe UI", 28, "bold")
-        )
+        self.show(DashboardView)
 
-        titulo.pack(anchor="w", padx=30, pady=30)
+    def show(self, view_class):
 
-        fila = ctk.CTkFrame(
-            self,
-            fg_color="transparent"
-        )
+        if self.current_view is not None:
+            self.current_view.destroy()
 
-        fila.pack(fill="x", padx=25)
-
-        datos = [
-
-            ("Pedidos Hoy",0,"#8A004F"),
-
-            ("Bodega",0,"#1976D2"),
-
-            ("Producción",0,"#2E7D32"),
-
-            ("Despachos",0,"#FB8C00")
-
-        ]
-
-        for titulo,valor,color in datos:
-
-            card = StatCard(
-
-                fila,
-
-                titulo,
-
-                valor,
-
-                color
-
-            )
-
-            card.pack(side="left", padx=15)
+        self.current_view = view_class(self)
+        self.current_view.pack(fill="both", expand=True)
