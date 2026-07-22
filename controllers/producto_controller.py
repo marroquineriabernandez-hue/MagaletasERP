@@ -95,6 +95,21 @@ class ProductoController:
 
         return False, "No fue posible actualizar el producto."
 
+
+    # ==========================================
+    # ELIMINAR PRODUCTO
+    # ==========================================
+
+    def eliminar_producto(self, producto_id):
+
+        ok = self.modelo.eliminar_producto(producto_id)
+
+        if ok:
+            return True, "Producto eliminado correctamente."
+
+        return False, "No fue posible eliminar el producto."
+
+
     # ==========================================
     # LISTAR PRODUCTOS
     # ==========================================

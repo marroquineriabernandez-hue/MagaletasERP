@@ -73,21 +73,19 @@ class ProductosView(ctk.CTkFrame):
         # LISTA
         # ==========================================
 
-        self.lista = ctk.CTkTextbox(
+        self.lista = Table(
             self,
-            font=("Consolas", 14),
-            width=900,
-            height=500
+            columns=["Referencia","Nombre","Categoría"]
         )
 
         self.lista.pack(
             fill="both",
             expand=True,
             padx=30,
-            pady=(0, 30)
+            pady=(0,30)
         )
 
-        self.lista.bind("<Double-Button-1>", self.editar_producto)
+        self.lista.set_double_click(self.abrir_producto)
 
         self.cargar_productos()
 
@@ -128,51 +126,32 @@ class ProductosView(ctk.CTkFrame):
 
     # ==========================================
 
+    def abrir_producto(self, producto):
+
+        ventana = ProductoForm(self, producto["id"])
+
+        self.wait_window(ventana)
+
+        self.cargar_productos()
+
+    # ==========================================
+
     def editar_producto(self, event=None):
+        pass
 
-        from tkinter import messagebox
+    # ==========================================
 
-        messagebox.showinfo(
-            "Próximo Sprint",
-            "La edición de productos será el siguiente paso del ERP."
-        )
     def mostrar_productos(self, productos):
 
-        # Guardamos la lista para usarla después
-        self.productos = productos
+        self.lista.clear()
 
-        # Limpiamos la lista
-        self.lista.delete("1.0", "end")
-
-        # Si no hay productos
-        if not productos:
-
-            self.lista.insert(
-                "end",
-                "No hay productos registrados."
-            )
-
-            return
-
-        # Encabezado
-        encabezado = (
-            f"{'ID':<6}"
-            f"{'REF':<15}"
-            f"{'NOMBRE':<35}"
-            f"{'CATEGORÍA'}\n"
-        )
-
-        self.lista.insert("end", encabezado)
-        self.lista.insert("end", "-" * 90 + "\n")
-
-        # Productos
         for producto in productos:
 
-            linea = (
-                f"{producto['id']:<6}"
-                f"{producto['referencia']:<15}"
-                f"{producto['nombre']:<35}"
-                f"{producto['categoria']}\n"
+            self.lista.add_row(
+                [
+                    producto["referencia"],
+                    producto["nombre"],
+                    producto["categoria"]
+                ],
+                data=producto
             )
-
-            self.lista.insert("end", linea)

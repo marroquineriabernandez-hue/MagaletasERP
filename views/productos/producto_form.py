@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from tkinter import filedialog, messagebox
 from controllers.producto_controller import ProductoController
+from PIL import Image
 
 class ProductoForm(ctk.CTkToplevel):
 
@@ -17,6 +18,7 @@ class ProductoForm(ctk.CTkToplevel):
         self.grab_set()
         self.focus_force()
         self.lift()
+        self.bind("<Escape>", lambda e: self.destroy())
 
         self.foto = ""
 
@@ -72,7 +74,12 @@ class ProductoForm(ctk.CTkToplevel):
         archivo = filedialog.askopenfilename(filetypes=[("Imágenes","*.png *.jpg *.jpeg")])
         if archivo:
             self.foto = archivo
-            self.lbl_foto.configure(text="Imagen seleccionada")
+            try:
+                img = ctk.CTkImage(light_image=Image.open(archivo), size=(250,250))
+                self.lbl_foto.configure(image=img, text="")
+                self.lbl_foto.image = img
+            except Exception:
+                self.lbl_foto.configure(text="Imagen seleccionada")
 
     def guardar(self):
         categoria = self.ids_categoria[self.cmb_categoria.get()]

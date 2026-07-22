@@ -298,6 +298,42 @@ class ProductoRepository:
 
             cursor.close()
             self.db.close()
+
+    # ==========================================
+    # ELIMINAR PRODUCTO
+    # ==========================================
+
+    def eliminar_producto(self, producto_id):
+
+        conexion = self.db.connect()
+
+        if conexion is None:
+            return False
+
+        try:
+
+            cursor = conexion.cursor()
+
+            cursor.execute("""
+                DELETE FROM productos
+                WHERE id=%s;
+            """, (producto_id,))
+
+            conexion.commit()
+
+            return True
+
+        except Exception as e:
+
+            conexion.rollback()
+            print("Error al eliminar producto:", e)
+            return False
+
+        finally:
+
+            cursor.close()
+            self.db.close()
+
     def existe_referencia(self, referencia):
 
         conexion = self.db.connect()
